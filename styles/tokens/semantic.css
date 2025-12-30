@@ -1,0 +1,288 @@
+/**
+ * Layer 2: Semantic Tokens
+ * Context-specific tokens that reference primitive tokens and convey meaning.
+ * Components MUST use these tokens, never primitives directly.
+ */
+
+:root {
+  /* ============================================
+     COLORS - BACKGROUNDS
+     ============================================ */
+  
+  /* Page backgrounds */
+  --color-bg-page: var(--gray-50);
+  --color-bg-page-dark: var(--gray-950);
+  
+  /* Surface backgrounds (cards, panels) */
+  --color-bg-surface: var(--gray-50);
+  --color-bg-surface-hover: var(--gray-100);
+  --color-bg-surface-active: var(--gray-200);
+  
+  /* Overlay backgrounds (modals, dropdowns) */
+  --color-bg-overlay: var(--gray-50);
+  --color-bg-overlay-backdrop: rgba(0, 0, 0, 0.5);
+  
+  /* Interactive backgrounds */
+  --color-bg-primary: var(--blue-600);
+  --color-bg-primary-hover: var(--blue-700);
+  --color-bg-primary-active: var(--blue-800);
+  --color-bg-primary-disabled: var(--gray-300);
+  
+  --color-bg-secondary: var(--gray-200);
+  --color-bg-secondary-hover: var(--gray-300);
+  --color-bg-secondary-active: var(--gray-400);
+  
+  /* Semantic state backgrounds */
+  --color-bg-success: var(--green-600);
+  --color-bg-success-subtle: var(--green-50);
+  --color-bg-warning: var(--yellow-500);
+  --color-bg-warning-subtle: var(--yellow-50);
+  --color-bg-error: var(--red-600);
+  --color-bg-error-subtle: var(--red-50);
+  --color-bg-info: var(--cyan-600);
+  --color-bg-info-subtle: var(--cyan-50);
+  
+  /* Input backgrounds */
+  --color-bg-input: var(--gray-50);
+  --color-bg-input-hover: var(--gray-100);
+  --color-bg-input-focus: var(--gray-50);
+  --color-bg-input-disabled: var(--gray-100);
+
+  /* ============================================
+     COLORS - TEXT
+     ============================================ */
+  
+  --color-text-primary: var(--gray-900);
+  --color-text-secondary: var(--gray-600);
+  --color-text-tertiary: var(--gray-500);
+  --color-text-muted: var(--gray-400);
+  --color-text-inverse: var(--gray-50);
+  --color-text-disabled: var(--gray-400);
+  
+  /* Interactive text */
+  --color-text-link: var(--blue-600);
+  --color-text-link-hover: var(--blue-700);
+  --color-text-link-active: var(--blue-800);
+  --color-text-link-visited: var(--blue-900);
+  
+  /* Semantic text */
+  --color-text-success: var(--green-700);
+  --color-text-warning: var(--yellow-700);
+  --color-text-error: var(--red-700);
+  --color-text-info: var(--cyan-700);
+  
+  /* On colored backgrounds */
+  --color-text-on-primary: var(--gray-50);
+  --color-text-on-success: var(--gray-50);
+  --color-text-on-warning: var(--gray-900);
+  --color-text-on-error: var(--gray-50);
+  --color-text-on-info: var(--gray-50);
+
+  /* ============================================
+     COLORS - BORDERS
+     ============================================ */
+  
+  --color-border-default: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-border-subtle: var(--gray-100);
+  --color-border-hover: var(--gray-300);
+  --color-border-focus: var(--blue-500);
+  --color-border-disabled: var(--gray-200);
+  
+  /* Semantic borders */
+  --color-border-success: var(--green-500);
+  --color-border-warning: var(--yellow-500);
+  --color-border-error: var(--red-500);
+  --color-border-info: var(--cyan-500);
+  
+  /* Interactive borders */
+  --color-border-primary: var(--blue-600);
+  --color-border-primary-hover: var(--blue-700);
+
+  /* ============================================
+     SPACING - COMPONENT
+     ============================================ */
+  
+  /* Component padding */
+  --spacing-component-xs: var(--space-2);
+  --spacing-component-sm: var(--space-3);
+  --spacing-component-md: var(--space-4);
+  --spacing-component-lg: var(--space-6);
+  --spacing-component-xl: var(--space-8);
+  
+  /* Component gaps */
+  --spacing-gap-xs: var(--space-1);
+  --spacing-gap-sm: var(--space-2);
+  --spacing-gap-md: var(--space-4);
+  --spacing-gap-lg: var(--space-6);
+  --spacing-gap-xl: var(--space-8);
+
+  /* ============================================
+     SPACING - LAYOUT
+     ============================================ */
+  
+  /* Section spacing */
+  --spacing-section-xs: var(--space-8);
+  --spacing-section-sm: var(--space-12);
+  --spacing-section-md: var(--space-16);
+  --spacing-section-lg: var(--space-24);
+  --spacing-section-xl: var(--space-32);
+  
+  /* Container spacing */
+  --spacing-container-padding: var(--space-4);
+  --spacing-container-padding-md: var(--space-6);
+  --spacing-container-padding-lg: var(--space-8);
+
+  /* ============================================
+     SPACING - CONTENT
+     ============================================ */
+  
+  /* Inline spacing (horizontal) */
+  --spacing-inline-xs: var(--space-1);
+  --spacing-inline-sm: var(--space-2);
+  --spacing-inline-md: var(--space-3);
+  --spacing-inline-lg: var(--space-4);
+  
+  /* Stack spacing (vertical) */
+  --spacing-stack-xs: var(--space-2);
+  --spacing-stack-sm: var(--space-3);
+  --spacing-stack-md: var(--space-4);
+  --spacing-stack-lg: var(--space-6);
+  --spacing-stack-xl: var(--space-8);
+
+  /* ============================================
+     TYPOGRAPHY - FONT FAMILIES
+     ============================================ */
+  
+  --text-font-body: var(--font-sans);
+  --text-font-heading: var(--font-sans);
+  --text-font-mono: var(--font-mono);
+
+  /* ============================================
+     TYPOGRAPHY - TEXT SIZES
+     ============================================ */
+  
+  /* Body text */
+  --text-size-body-sm: var(--text-sm);
+  --text-size-body: var(--text-base);
+  --text-size-body-lg: var(--text-lg);
+  
+  /* Headings */
+  --text-size-heading-1: var(--text-5xl);
+  --text-size-heading-2: var(--text-4xl);
+  --text-size-heading-3: var(--text-3xl);
+  --text-size-heading-4: var(--text-2xl);
+  --text-size-heading-5: var(--text-xl);
+  --text-size-heading-6: var(--text-lg);
+  
+  /* Caption and labels */
+  --text-size-caption: var(--text-sm);
+  --text-size-label: var(--text-sm);
+  --text-size-overline: var(--text-xs);
+
+  /* ============================================
+     TYPOGRAPHY - LINE HEIGHTS
+     ============================================ */
+  
+  --text-leading-body: var(--leading-normal);
+  --text-leading-heading: var(--leading-tight);
+  --text-leading-caption: var(--leading-normal);
+
+  /* ============================================
+     TYPOGRAPHY - FONT WEIGHTS
+     ============================================ */
+  
+  --text-weight-body: var(--font-normal);
+  --text-weight-body-strong: var(--font-medium);
+  --text-weight-heading: var(--font-bold);
+  --text-weight-label: var(--font-medium);
+
+  /* ============================================
+     SHADOWS
+     ============================================ */
+  
+  --shadow-card: var(--shadow-sm);
+  --shadow-card-hover: var(--shadow-md);
+  --shadow-dropdown: var(--shadow-lg);
+  --shadow-modal: var(--shadow-xl);
+  --shadow-button: var(--shadow-sm);
+  --shadow-button-hover: var(--shadow-base);
+
+  /* ============================================
+     BORDER RADIUS
+     ============================================ */
+  
+  --radius-button: var(--radius-md);
+  --radius-input: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-modal: var(--radius-xl);
+  --radius-badge: var(--radius-full);
+  --radius-avatar: var(--radius-full);
+
+  /* ============================================
+     TRANSITIONS
+     ============================================ */
+  
+  --transition-fast: var(--duration-150) var(--ease-out);
+  --transition-base: var(--duration-200) var(--ease-in-out);
+  --transition-slow: var(--duration-300) var(--ease-in-out);
+  
+  /* Specific transitions */
+  --transition-color: color var(--transition-base);
+  --transition-bg: background-color var(--transition-base);
+  --transition-border: border-color var(--transition-base);
+  --transition-shadow: box-shadow var(--transition-base);
+  --transition-transform: transform var(--transition-base);
+
+  /* ============================================
+     Z-INDEX
+     ============================================ */
+  
+  --z-dropdown: var(--z-50);
+  --z-sticky: var(--z-40);
+  --z-fixed: var(--z-30);
+  --z-modal-backdrop: var(--z-40);
+  --z-modal: var(--z-50);
+  --z-popover: var(--z-50);
+  --z-tooltip: var(--z-50);
+}
+
+/* ============================================
+   DARK MODE OVERRIDES
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Backgrounds */
+    --color-bg-page: var(--gray-950);
+    --color-bg-surface: var(--gray-900);
+    --color-bg-surface-hover: var(--gray-800);
+    --color-bg-surface-active: var(--gray-700);
+    --color-bg-overlay: var(--gray-900);
+    --color-bg-overlay-backdrop: rgba(0, 0, 0, 0.8);
+    
+    --color-bg-secondary: var(--gray-800);
+    --color-bg-secondary-hover: var(--gray-700);
+    --color-bg-secondary-active: var(--gray-600);
+    
+    --color-bg-input: var(--gray-900);
+    --color-bg-input-hover: var(--gray-800);
+    --color-bg-input-focus: var(--gray-900);
+    --color-bg-input-disabled: var(--gray-800);
+    
+    /* Text */
+    --color-text-primary: var(--gray-50);
+    --color-text-secondary: var(--gray-400);
+    --color-text-tertiary: var(--gray-500);
+    --color-text-muted: var(--gray-600);
+    --color-text-inverse: var(--gray-900);
+    --color-text-disabled: var(--gray-600);
+    
+    /* Borders */
+    --color-border-default: var(--gray-800);
+    --color-border-strong: var(--gray-700);
+    --color-border-subtle: var(--gray-900);
+    --color-border-hover: var(--gray-700);
+    --color-border-disabled: var(--gray-800);
+  }
+}
